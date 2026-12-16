@@ -1,7 +1,11 @@
 <%@ jet 
 imports="
     org.talend.core.model.process.INode 
+    org.talend.core.model.process.IConnection
+    org.talend.core.model.process.IConnectionCategory
+    org.talend.core.model.utils.NodeUtil
     org.talend.designer.codegen.config.CodeGeneratorArgument
+    java.util.List
 "
 %>
 
@@ -9,6 +13,11 @@ imports="
 	CodeGeneratorArgument codeGenArgument = (CodeGeneratorArgument) argument;
 	INode node = (INode)codeGenArgument.getArgument();
 	String cid = node.getUniqueName();
+	List<? extends IConnection> inConns = node.getIncomingConnections();
+	List<? extends IConnection> outConns = NodeUtil.getOutgoingConnections(node, IConnectionCategory.DATA);
+	// the counters exist only if _begin has set up the normalizer
+	if (inConns != null && inConns.isEmpty() == false && outConns != null && outConns.isEmpty() == false) {
 %>
     globalMap.put("<%=cid %>_NB_LINE_IN", nb_line_in_<%=cid %>);
     globalMap.put("<%=cid %>_NB_LINE_OUT", nb_line_out_<%=cid %>);
+<%	} %>
