@@ -42,12 +42,12 @@
        globalMap.put("<%=cid%>_INDEX_WITHIN_RANGE", index_in_group_<%=cid%>); 
 		 <%=outgoingConnName%> = new <%=outgoingConnName%>Struct();
 		 <%=outgoingConnName%>.<%=currentDateColumn%> = <%=cid%>.getNextDate();
-<% }
-   List<IMetadataColumn> metadataColumns = metadata.getListColumns();
-   for (int c = 0; c < metadataColumns.size(); c++) {
-        IMetadataColumn column = metadataColumns.get(c);
-        if (column.getLabel().equals(currentDateColumn) == false) { %>
+<%   List<IMetadataColumn> metadataColumns = metadata.getListColumns();
+       for (int c = 0; c < metadataColumns.size(); c++) {
+           IMetadataColumn column = metadataColumns.get(c);
+           if (column.getLabel().equals(currentDateColumn) == false) { %>
        <%=outgoingConnName%>.<%=column.getLabel()%> = <%=incomingConnName%>.<%=column.getLabel()%>;
-<%      }
-   } %>         
+<%         }
+       }
+   } // if (metadata != null && incomingConnName != null && outgoingConnName != null) %>         
     
